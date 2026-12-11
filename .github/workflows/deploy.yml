@@ -15,7 +15,7 @@ on:
         required: false
         default: ''
       version:
-        description: 'Version tag for manual runs, e.g. v2.0.0'
+        description: 'Version tag for manual runs, e.g. v2.0.1'
         required: false
         default: ''
 
@@ -80,6 +80,16 @@ jobs:
               exit 1
             fi
           done
+          STYLE_VERSION=$(grep '^Version:' "$DEPLOY_DIR/style.css" | head -1 | sed 's/^Version:[[:space:]]*//' | tr -d '\r')
+          if [[ -z "$STYLE_VERSION" || "$STYLE_VERSION" != "$V" ]]; then
+            echo "✗ style.css Version '$STYLE_VERSION' does not match tag version '$V'"
+            exit 1
+          fi
+          STABLE_TAG=$(grep '^Stable tag:' "$DEPLOY_DIR/readme.txt" | head -1 | sed 's/^Stable tag:[[:space:]]*//' | tr -d '\r')
+          if [[ -z "$STABLE_TAG" || "$STABLE_TAG" != "$V" ]]; then
+            echo "✗ readme.txt Stable tag '$STABLE_TAG' does not match tag version '$V'"
+            exit 1
+          fi
           echo "✓ All preflight checks passed"
 
       - name: Deploy to WordPress.org SVN
