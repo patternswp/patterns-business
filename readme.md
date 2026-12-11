@@ -23,8 +23,8 @@ Primary color: `#7985f0`.
 ## Requirements
 
 - WordPress 6.6 or higher
-- PHP 7.0 or higher
-- Tested up to WordPress 6.7
+- PHP 7.4 or higher
+- Tested up to WordPress 7.2
 
 ## Development
 

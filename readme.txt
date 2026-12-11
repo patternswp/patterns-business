@@ -1,9 +1,9 @@
 === Patterns Business ===
 Contributors: patternswp, codersantosh
 Requires at least: 6.6
-Tested up to: 7.0
-Requires PHP: 7.0
-Stable tag: 2.0.0
+Tested up to: 7.2
+Requires PHP: 7.4
+Stable tag: 2.0.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -72,6 +72,10 @@ License: MIT License, https://opensource.org/licenses/MIT
 Source: https://github.com/twbs/icons
 
 == Changelog ==
+
+= 2.0.1 =
+* Tested up to WordPress 7.2.
+* Requires PHP 7.4 or higher.
 
 = 2.0.0 =
 * Hardening: 2.0.0 release — a11y (WCAG 1.4.12), review notice defaults, theme.json correctness, deploy.js parity with boilerplate.
